@@ -1,0 +1,16 @@
+### Options and descriptions used in Settings.
+
+extra-channel-release-desc = Stabile Versionen sind für den Alltag. Nightly-Builds sind experimentell und können Fehler haben.
+extra-system-shortcuts = Globale Tastenkürzel
+extra-system-shortcuts-desc = Funktionieren bei anderen Apps im Vordergrund und bei minimiertem Fenster oder im Infobereich.
+extra-shortcut-failed = Tastenkürzel konnte nicht gespeichert werden
+extra-shortcut-missing = Kein Tastendruck erkannt. Möglicherweise nutzt eine andere App das Kürzel. Probiere ein anderes.
+extra-shortcut-hold = Halte auch { $keys } gedrückt, damit Eingaben anderer Apps nicht abgefangen werden.
+extra-shortcut-occupied = Bereits „{ $command }“ zugewiesen.
+extra-shortcut-press = Drücke das neue Tastenkürzel.
+extra-shortcut-wait = Warte auf eine Taste
+extra-shortcuts-wayland = Wayland lässt Apps keine Tasten im Hintergrund erfassen. Nutze die Medientasten des Desktops für Rustle.
+extra-shortcuts-blocked = Das System hat Rustle das Einrichten von Kürzeln verweigert.
+extra-unavailable-here = Hier nicht verfügbar
+extra-shortcut-app-conflict = Möglicherweise von einer anderen App belegt
+extra-reset = Zurücksetzen

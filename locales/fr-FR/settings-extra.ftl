@@ -1,0 +1,16 @@
+### Options and descriptions used in Settings.
+
+extra-channel-release-desc = Les versions stables sont destinées à un usage quotidien. Les versions nocturnes sont expérimentales et peuvent présenter des problèmes.
+extra-system-shortcuts = Raccourcis système
+extra-system-shortcuts-desc = Fonctionnent lorsqu’une autre application est au premier plan ou que la fenêtre est réduite ou dans la zone de notification.
+extra-shortcut-failed = Impossible d’enregistrer le raccourci
+extra-shortcut-missing = Aucune touche détectée. Une autre application utilise peut-être ce raccourci. Essayez-en un autre.
+extra-shortcut-hold = Maintenez aussi { $keys } pour ne pas perturber la saisie dans les autres applications.
+extra-shortcut-occupied = Déjà attribué à « { $command } ».
+extra-shortcut-press = Appuyez sur le nouveau raccourci.
+extra-shortcut-wait = En attente d’une touche
+extra-shortcuts-wayland = Wayland bloque la capture des touches en arrière-plan. Utilisez les raccourcis multimédias de votre bureau pour contrôler Rustle.
+extra-shortcuts-blocked = Le système n’a pas autorisé Rustle à configurer les raccourcis.
+extra-unavailable-here = Indisponible ici
+extra-shortcut-app-conflict = Peut-être utilisé par une autre application
+extra-reset = Réinitialiser

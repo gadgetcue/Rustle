@@ -1,0 +1,10 @@
+# Its own crate so the one hot loop is built for speed while the app is built for size.
+[package]
+name = "yuvfast"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+publish = false
+
+[dependencies]
+ecolor = "0.37.0"

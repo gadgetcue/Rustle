@@ -1,0 +1,16 @@
+### Options and descriptions used in Settings.
+
+extra-channel-release-desc = الإصدارات المستقرة جاهزة للاستماع اليومي. أما النسخ الليلية (Nightly) فهي تجريبية وقد تتعطّل.
+extra-system-shortcuts = اختصارات على مستوى النظام
+extra-system-shortcuts-desc = تعمل هذه الاختصارات عندما يكون تطبيق آخر في المقدمة، أو عندما تكون النافذة مصغّرة أو في شريط المهام/النظام.
+extra-shortcut-failed = تعذّر حفظ هذا الاختصار
+extra-shortcut-missing = لم يصل أي مفتاح. قد يستخدم تطبيق آخر هذا الاختصار، لذا جرّب اختصاراً آخر.
+extra-shortcut-hold = استمر في الضغط على { $keys } أيضاً حتى لا تُؤخذ الكتابة من التطبيقات الأخرى.
+extra-shortcut-occupied = مُعيّن مسبقاً إلى “{ $command }”.
+extra-shortcut-press = اضغط على الاختصار الجديد.
+extra-shortcut-wait = بانتظار مفتاح
+extra-shortcuts-wayland = لا يسمح Wayland للتطبيقات بمراقبة المفاتيح في الخلفية. استخدم اختصارات الوسائط في سطح المكتب للتحكم في Rustle.
+extra-shortcuts-blocked = لم يسمح النظام لـ Rustle بإعداد الاختصارات.
+extra-unavailable-here = غير متاح هنا
+extra-shortcut-app-conflict = قد يستخدم تطبيق آخر هذا الاختصار
+extra-reset = إعادة ضبط

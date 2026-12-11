@@ -1,0 +1,16 @@
+### Options and descriptions used in Settings.
+
+extra-channel-release-desc = Las versiones estables están listas para uso diario. Las nocturnas son experimentales y pueden fallar.
+extra-system-shortcuts = Atajos globales
+extra-system-shortcuts-desc = Funcionan con otra aplicación en primer plano o con la ventana minimizada o en la bandeja.
+extra-shortcut-failed = No se pudo guardar el atajo
+extra-shortcut-missing = No se detectó ninguna tecla. Otra aplicación podría usar ese atajo. Prueba con otro.
+extra-shortcut-hold = Mantén pulsadas también { $keys } para no interceptar la escritura en otras aplicaciones.
+extra-shortcut-occupied = Ya asignado a «{ $command }».
+extra-shortcut-press = Pulsa el nuevo atajo.
+extra-shortcut-wait = Esperando una tecla
+extra-shortcuts-wayland = Wayland impide detectar teclas en segundo plano. Usa los atajos multimedia del escritorio para controlar Rustle.
+extra-shortcuts-blocked = El sistema no permitió configurar los atajos de Rustle.
+extra-unavailable-here = No disponible aquí
+extra-shortcut-app-conflict = Puede que otra aplicación lo use
+extra-reset = Restablecer

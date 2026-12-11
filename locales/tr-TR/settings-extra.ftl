@@ -1,0 +1,16 @@
+### Options and descriptions used in Settings.
+
+extra-channel-release-desc = Kararlı sürümler günlük dinlemeye hazır. Gecelik yapılar deneyseldir ve bozulabilir.
+extra-system-shortcuts = Sistem genelinde kısayollar
+extra-system-shortcuts-desc = Bunlar, başka bir uygulama öndeyken veya pencere simge durumuna küçültülmüşken veya tepsideyken çalışır.
+extra-shortcut-failed = Bu kısayol kaydedilemedi
+extra-shortcut-missing = Hiçbir anahtar gelmedi. Başka bir uygulama bu kısayolu kullanıyor olabilir; bu nedenle farklı bir uygulama deneyin.
+extra-shortcut-hold = { $keys }'yi de basılı tutun, böylece yazma diğer uygulamalardan alınmaz.
+extra-shortcut-occupied = Zaten “{ $command }”ye atanmış.
+extra-shortcut-press = Yeni kısayola basın.
+extra-shortcut-wait = Bir anahtar bekleniyor
+extra-shortcuts-wayland = Wayland, uygulamaların arka planda tuşları izlemesine izin vermiyor. Rustle'yi kontrol etmek için masaüstünüzün medya kısayollarını kullanın.
+extra-shortcuts-blocked = Sistem Rustle'nin kısayol oluşturmasına izin vermiyor.
+extra-unavailable-here = Burada mevcut değil
+extra-shortcut-app-conflict = Başka bir uygulama bunu kullanıyor olabilir
+extra-reset = Sıfırla
