@@ -12,6 +12,10 @@ $env:CARGO_ENCODED_RUSTFLAGS = @(
     "--remap-path-prefix=$root=app",
     "--remap-path-prefix=$cargoHome=cargo"
 ) -join [char]0x1f
+# The same for __FILE__ in compiled C code. Quoted, as this folder's path may have spaces. The target's own variable,
+# because some build scripts overwrite CFLAGS.
+$env:CC_SHELL_ESCAPED_FLAGS = '1'
+$env:CFLAGS_x86_64_pc_windows_msvc = "'/d1trimfile:$root\'"
 
 cmd /c "cargo build --release --locked 2>&1"
 if ($LASTEXITCODE -ne 0) { throw "cargo build failed ($LASTEXITCODE)" }
