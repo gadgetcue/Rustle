@@ -12,7 +12,7 @@ and rodio plays the audio.
 | :---: | :---: |
 | ![Playlist](docs/mockups/playlist.png) | ![Up next](docs/mockups/now-playing-queue.png) |
 
-![Full player with synced lyrics (lyrics blurred in this picture)](docs/mockups/now-playing-lyrics.png)
+![Full player with synced lyrics](docs/mockups/now-playing-lyrics.png)
 
 <p align="center"><img src="docs/mockups/mini-player.png" alt="Floating mini player" width="520"></p>
 
