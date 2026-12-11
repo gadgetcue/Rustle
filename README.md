@@ -120,8 +120,6 @@ Windows.
 ## Credits
 
 - **Rustle** by [GadgetCue](https://github.com/gadgetcue).
-- Based on [ytm-rs](https://github.com/grapedjuice/ytm-rs), Copyright (C) grapedjuice and
-  contributors, modified for Rustle in December 2026.
 - Fonts and icons keep their own licences, listed in `assets/fonts`.
 
 ## Licence and notices
