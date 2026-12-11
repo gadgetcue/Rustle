@@ -66,6 +66,4 @@ that went into it, newest first.
 ### 1 December
 
 **Added**
-- First Rustle build, a modified version of
-  [ytm-rs](https://github.com/grapedjuice/ytm-rs) 0.4.0 by grapedjuice and contributors,
-  with its own name, icon, welcome screen and installer.
+- First Rustle build, with its own name, icon, welcome screen and installer.
