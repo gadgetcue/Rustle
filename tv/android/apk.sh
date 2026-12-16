@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Builds the Android TV app: tv/android/apk.sh <out.apk> <rust target>...
-# Needs cargo-ndk, the targets, and an Android SDK and NDK (ANDROID_HOME, ANDROID_NDK_ROOT).
+# Builds the Android TV app: tv/android/apk.sh <out.apk> <ABI>...
+# Needs the Rust targets, and an Android SDK and NDK (ANDROID_HOME, ANDROID_NDK_ROOT).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 out="$1"; shift
@@ -8,12 +8,30 @@ here="$PWD/android"
 work="$PWD/target/apk"
 rm -rf "$work"; mkdir -p "$work/lib"
 
-# The vendored OpenSSL looks for the NDK's compilers on the path.
-export PATH="$ANDROID_NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64/bin:$PATH"
+# The NDK's compilers, named for the oldest Android supported (8.0). The vendored OpenSSL
+# also looks for them on the path.
+ndk="$ANDROID_NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64"
+export PATH="$ndk/bin:$PATH"
 
-flags=()
-for target in "$@"; do flags+=(-t "$target"); done
-cargo ndk "${flags[@]}" --platform 26 -o "$work/lib" build --release --lib
+for abi in "$@"; do
+    case "$abi" in
+        armeabi-v7a) target=armv7-linux-androideabi; clang=armv7a-linux-androideabi26 ;;
+        arm64-v8a) target=aarch64-linux-android; clang=aarch64-linux-android26 ;;
+        x86) target=i686-linux-android; clang=i686-linux-android26 ;;
+        *) echo "unknown ABI $abi" >&2; exit 1 ;;
+    esac
+    under="${target//-/_}"
+    upper="${under^^}"
+    env "CC_$under=$ndk/bin/$clang-clang" \
+        "CXX_$under=$ndk/bin/$clang-clang++" \
+        "AR_$under=$ndk/bin/llvm-ar" \
+        "RANLIB_$under=$ndk/bin/llvm-ranlib" \
+        "CARGO_TARGET_${upper}_LINKER=$ndk/bin/$clang-clang" \
+        "BINDGEN_EXTRA_CLANG_ARGS_$under=--target=$clang --sysroot=$ndk/sysroot" \
+        cargo build --release --lib --target "$target"
+    mkdir -p "$work/lib/$abi"
+    cp "target/$target/release/librustle_tv.so" "$work/lib/$abi/"
+done
 
 tools="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
 platform="$ANDROID_HOME/platforms/$(ls "$ANDROID_HOME/platforms" | grep -E '^android-[0-9]+$' | sort -V | tail -1)"
