@@ -124,6 +124,8 @@ libc = "0.2"
 eframe = { version = "0.37", default-features = false, features = ["android-native-activity"] }
 winit = { version = "0.30", default-features = false, features = ["android-native-activity"] }
 android_logger = "0.15"
+# No QuickJS bindings are shipped for Android: they're made while building.
+rquickjs = { version = "0.14.0", features = ["bindgen"] }
 # Android has no OpenSSL of its own to link to.
 openssl = { version = "0.10", features = ["vendored"] }
 
