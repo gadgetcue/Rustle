@@ -1,12 +1,8 @@
 // Embed the themes, as the desktop app's build.rs does, and bring its translations here:
 // they're looked for beside this package's Cargo.toml.
 fn main() {
-    // The 32-bit processors need the compiler's helpers for 64-bit atomics. And a symbol
-    // nothing provides should stop the build, not the app as it starts.
+    // A symbol nothing provides should stop the build, not the app as it starts.
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("android") {
-        if let Some(library) = libatomic() {
-            println!("cargo:rustc-link-arg={}", library.display());
-        }
         println!("cargo:rustc-link-arg=-Wl,--no-undefined");
     }
     let root = std::path::Path::new(&std::env::var("CARGO_MANIFEST_DIR").unwrap()).join("..");
@@ -32,20 +28,4 @@ fn main() {
     }
     out += "]\n";
     std::fs::write(std::path::Path::new(&std::env::var("OUT_DIR").unwrap()).join("theme_presets.rs"), out).unwrap();
-}
-/// The NDK's libatomic for a 32-bit target, by its full path: `-latomic` finds something
-/// without the generic helpers OpenSSL calls.
-fn libatomic() -> Option<std::path::PathBuf> {
-    let arch = match std::env::var("CARGO_CFG_TARGET_ARCH").ok()?.as_str() {
-        "x86" => "i386",
-        "arm" => "arm",
-        _ => return None,
-    };
-    let prebuilt = std::path::Path::new(&std::env::var("ANDROID_NDK_ROOT").ok()?).join("toolchains/llvm/prebuilt");
-    let below = |dir: std::path::PathBuf| std::fs::read_dir(dir).into_iter().flatten().flatten().map(|e| e.path());
-    let found = below(prebuilt)
-        .flat_map(|host| below(host.join("lib/clang")))
-        .map(|version| version.join("lib/linux").join(arch).join("libatomic.a"))
-        .find(|library| library.exists());
-    Some(found.expect("the NDK's libatomic.a"))
 }

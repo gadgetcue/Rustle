@@ -22,7 +22,11 @@ for abi in "$@"; do
     esac
     under="${target//-/_}"
     upper="${under^^}"
-    env "CC_$under=$ndk/bin/$clang-clang" \
+    # On 32-bit processors OpenSSL would call 64-bit atomics the NDK doesn't provide;
+    # this makes it use locks there.
+    cflags=()
+    case "$abi" in armeabi-v7a | x86) cflags=("CFLAGS_$under=-DBROKEN_CLANG_ATOMICS") ;; esac
+    env "${cflags[@]}" "CC_$under=$ndk/bin/$clang-clang" \
         "CXX_$under=$ndk/bin/$clang-clang++" \
         "AR_$under=$ndk/bin/llvm-ar" \
         "RANLIB_$under=$ndk/bin/llvm-ranlib" \
