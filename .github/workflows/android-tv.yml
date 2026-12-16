@@ -56,7 +56,9 @@ jobs:
         if: always()
         with:
           name: rustle-tv-screen
-          path: screen.png
+          path: |
+            first.png
+            screen.png
           if-no-files-found: ignore
 
   attach:

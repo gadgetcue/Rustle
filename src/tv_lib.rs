@@ -82,7 +82,8 @@ fn android_main(app: winit::platform::android::activity::AndroidApp) {
         return;
     };
     prepare(&data);
-    let options = eframe::NativeOptions { android_app: Some(app), ..Default::default() };
+    // OpenGL, which every Android TV has; some have no Vulkan.
+    let options = eframe::NativeOptions { android_app: Some(app), renderer: eframe::Renderer::Glow, ..Default::default() };
     if let Err(e) = tv::run(options, data) {
         log::error!("{e}");
     }
