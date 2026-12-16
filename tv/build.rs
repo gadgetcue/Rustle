@@ -1,6 +1,12 @@
 // Embed the themes, as the desktop app's build.rs does, and bring its translations here:
 // they're looked for beside this package's Cargo.toml.
 fn main() {
+    // The 32-bit processors need the compiler's helpers for 64-bit atomics. And a symbol
+    // nothing provides should stop the build, not the app as it starts.
+    if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("android") {
+        println!("cargo:rustc-link-arg=-latomic");
+        println!("cargo:rustc-link-arg=-Wl,--no-undefined");
+    }
     let root = std::path::Path::new(&std::env::var("CARGO_MANIFEST_DIR").unwrap()).join("..");
     let locales = root.join("locales");
     println!("cargo:rerun-if-changed={}", locales.display());
