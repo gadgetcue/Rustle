@@ -1,0 +1,79 @@
+# The Android TV app (tv/). Every push that touches it is built and started in an Android
+# TV emulator. To publish it on a release, run by hand with `release` set to its tag.
+name: android-tv
+
+on:
+  push:
+    branches: [android-tv]
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Release tag to attach the APK to (empty to only build)
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-tv-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: armv7-linux-androideabi,aarch64-linux-android,i686-linux-android
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: tv
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-ndk
+      - name: Build
+        run: |
+          export ANDROID_NDK_ROOT="$ANDROID_NDK_LATEST_HOME"
+          bash tv/android/apk.sh dist/rustle-tv-0.1.0.apk armeabi-v7a arm64-v8a
+          bash tv/android/apk.sh dist/rustle-tv-emulator.apk x86
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rustle-tv
+          path: dist/*.apk
+      - name: Allow the emulator to use the processor's virtualisation
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Try it on an Android TV emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: android-tv
+          arch: x86
+          profile: tv_720p
+          emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -camera-back none
+          script: bash tv/android/smoke.sh dist/rustle-tv-emulator.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rustle-tv-screen
+          path: screen.png
+          if-no-files-found: ignore
+
+  attach:
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && inputs.release != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: rustle-tv
+          path: files
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release }}
+        run: gh release upload "$TAG" files/rustle-tv-0.1.0.apk --clobber --repo "$GITHUB_REPOSITORY"

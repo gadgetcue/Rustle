@@ -17,3 +17,7 @@ result
 /dist/
 /.tmp/
 /screenshots/
+
+# The TV package's build output, and translations copied in by its build.rs.
+/tv/target/
+/tv/locales/

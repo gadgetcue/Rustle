@@ -190,6 +190,7 @@ fn read_addons(dir: &Path, on: &[String]) -> Vec<Addon> {
 }
 
 /// Ask for a folder; the settings page takes it with [`take_picked`].
+#[cfg(not(target_os = "android"))]
 pub fn pick_folder(ctx: &egui::Context) {
     let ctx = ctx.clone();
     std::thread::spawn(move || {
