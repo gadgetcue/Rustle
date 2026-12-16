@@ -44,7 +44,7 @@ pkgver=0.0.0
 pkgrel=1
 pkgdesc='Native YouTube Music client'
 arch=('x86_64')
-url='https://rustle.invalid'
+url='https://github.com/gadgetcue/Rustle'
 license=('GPL-3.0-only')
 # The libraries it links. The tray's appindicator is loaded at run time.
 # libssl.so and libcrypto.so: makepkg turns them into the major version the app was

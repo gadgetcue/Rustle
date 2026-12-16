@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=YT Music
+Name=Rustle
 GenericName=Music Player
 Comment=Native YouTube Music client
 Exec=rustle %u

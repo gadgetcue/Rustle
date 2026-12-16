@@ -57,13 +57,13 @@ cat > "$pkg/DEBIAN/control" <<EOF
 Package: rustle
 Version: $epoch$debver
 Architecture: $arch
-Maintainer: Rustle <82706397+Rustle@users.noreply.github.com>
+Maintainer: GadgetCue <339199750+gadgetcue@users.noreply.github.com>
 Installed-Size: $(du -sk "$pkg/usr" | cut -f1)
 Depends: $depends
 Recommends: pulseaudio-utils
 Section: sound
 Priority: optional
-Homepage: https://rustle.invalid
+Homepage: https://github.com/gadgetcue/Rustle
 Description: Native YouTube Music client
  A fast, native YouTube Music client.
 EOF

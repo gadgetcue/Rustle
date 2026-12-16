@@ -1,0 +1,86 @@
+# Tests Rustle and builds its downloads for Windows, macOS and Linux.
+name: Build
+
+on:
+  push:
+    branches: [main, cross-platform]
+    paths-ignore: ["**.md", "docs/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: windows-x64, os: windows-latest }
+          - { name: linux-x86_64, os: ubuntu-22.04 }
+          - { name: macos-aarch64, os: macos-14 }
+          - { name: macos-x86_64, os: macos-15-intel }
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "11.0"
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.name }}
+          cache-on-failure: true
+
+      - name: Install libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libssl-dev libasound2-dev libgtk-3-dev libwebkit2gtk-4.1-dev libxdo-dev libayatana-appindicator3-dev libdbus-1-dev dpkg-dev
+
+      - name: Test
+        run: cargo test --locked --no-fail-fast
+
+      - name: Build
+        if: ${{ !cancelled() }}
+        run: cargo build --release --locked
+
+      - name: Package (Linux)
+        if: ${{ !cancelled() && runner.os == 'Linux' }}
+        run: |
+          ver=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
+          dir="rustle-$ver-linux-x86_64"
+          mkdir -p "out/$dir"
+          cp target/release/rustle linux/install.sh linux/rustle.desktop README.md LICENSE "out/$dir/"
+          cp assets/icon/icon.png "out/$dir/rustle.png"
+          chmod 755 "out/$dir/rustle" "out/$dir/install.sh"
+          tar -czf "out/$dir.tar.gz" -C out "$dir"
+          rm -rf "out/$dir"
+          sh linux/deb.sh target/release/rustle "$ver" out
+
+      - name: Package (macOS)
+        if: ${{ !cancelled() && runner.os == 'macOS' }}
+        run: |
+          ver=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
+          mkdir -p out stage
+          sh macos/bundle.sh target/release/rustle "$ver" stage
+          ln -s /Applications stage/Applications
+          # hdiutil on the hosted runners sometimes fails with "Resource busy"; retry.
+          for try in 1 2 3; do
+            hdiutil create -volname Rustle -srcfolder stage -ov -format UDZO "out/Rustle-$ver-${{ matrix.name }}.dmg" && break
+            sleep 10
+          done
+          test -f "out/Rustle-$ver-${{ matrix.name }}.dmg"
+
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() && runner.os != 'Windows' }}
+        with:
+          name: ${{ matrix.name }}
+          path: out/
+          if-no-files-found: error

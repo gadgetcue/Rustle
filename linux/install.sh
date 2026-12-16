@@ -6,11 +6,11 @@
 #
 # Run it from the extracted download, or straight from the web, which fetches the
 # latest release first:
-#   curl -fsSL https://raw.githubusercontent.com/rustle/rustle/main/linux/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/gadgetcue/Rustle/main/linux/install.sh | sh
 # `install.sh --uninstall` removes it again.
 set -e
 
-repo=rustle/rustle
+repo=gadgetcue/Rustle
 data=${XDG_DATA_HOME:-$HOME/.local/share}
 lib=$HOME/.local/lib/rustle
 bin=$HOME/.local/bin
@@ -97,5 +97,5 @@ if [ -n "$missing" ]; then
     refresh
 fi
 
-echo "rustle is installed. Open YT Music from your app menu, or run rustle."
+echo "rustle is installed. Open Rustle from your app menu, or run rustle."
 echo "To uninstall: $lib/install.sh --uninstall"
