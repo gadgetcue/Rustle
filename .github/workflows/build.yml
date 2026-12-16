@@ -22,7 +22,7 @@ jobs:
         include:
           - { name: windows-x64, os: windows-latest }
           - { name: linux-x86_64, os: ubuntu-22.04 }
-          - { name: macos-aarch64, os: macos-14 }
+          - { name: macos-aarch64, os: macos-15 }
           - { name: macos-x86_64, os: macos-15-intel }
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
@@ -77,6 +77,31 @@ jobs:
             sleep 10
           done
           test -f "out/Rustle-$ver-${{ matrix.name }}.dmg"
+
+      # The release binary opens its window, saves a picture of it and quits. A window
+      # that drew nothing gives a picture of a few kilobytes.
+      - name: Smoke run
+        if: ${{ !cancelled() && runner.os != 'Windows' }}
+        shell: bash
+        env:
+          YTM_DATA_DIR: ${{ github.workspace }}/smoke/data
+          YTM_SCRIPT_DIR: ${{ github.workspace }}/smoke
+          YTM_SCRIPT: "20:s:start;23:q"
+          YTM_ONBOARD: "off"
+          YTM_MUTE: "1"
+        run: |
+          mkdir -p smoke/data
+          if [ "$RUNNER_OS" = Linux ]; then
+            sudo apt-get install -y xvfb dbus-x11 libgl1-mesa-dri libxkbcommon-x11-0
+            timeout 120 xvfb-run -a -s "-screen 0 1920x1080x24" dbus-run-session -- target/release/rustle || echo "exit $?"
+          else
+            target/release/rustle & pid=$!
+            for i in $(seq 1 120); do kill -0 $pid 2>/dev/null || break; sleep 1; done
+            kill $pid 2>/dev/null && echo "still running after 120 s" || true
+          fi
+          cat smoke/data/rustle.log | tail -40
+          ls -l smoke
+          test "$(wc -c < smoke/start.png)" -gt 40000
 
       - uses: actions/upload-artifact@v5
         if: ${{ !cancelled() && runner.os != 'Windows' }}
