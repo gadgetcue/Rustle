@@ -6,6 +6,11 @@ on:
     branches: [main, cross-platform]
     paths-ignore: ["**.md", "docs/**"]
   workflow_dispatch:
+    inputs:
+      release:
+        description: "Tag of a release to attach the macOS and Linux builds to"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -109,3 +114,25 @@ jobs:
           name: ${{ matrix.name }}
           path: out/
           if-no-files-found: error
+
+  # Only when asked for: the macOS and Linux downloads go onto an existing release.
+  attach:
+    needs: desktop
+    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.release != '' && needs.desktop.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          path: files
+          merge-multiple: true
+
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.release }}
+        run: |
+          ls -l files
+          gh release upload "$TAG" files/* --clobber
