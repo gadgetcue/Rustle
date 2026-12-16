@@ -5,6 +5,11 @@ that went into it, newest first.
 
 ## 0.1.0 - December 2026
 
+### 16 December
+
+**Added**
+- macOS (Apple silicon and Intel) and Linux downloads.
+
 ### 10-11 December
 
 **Changed**

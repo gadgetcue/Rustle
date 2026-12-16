@@ -1,6 +1,6 @@
 # Rustle
 
-A fast, native music player for YouTube Music on Windows, written in Rust, with a macOS
+A fast, native music player for YouTube Music on Windows, macOS and Linux, written in Rust, with a macOS
 Music style interface. No Electron, no Chromium and no web view: egui draws the interface
 and rodio plays the audio.
 
@@ -32,6 +32,9 @@ and rodio plays the audio.
   ListenBrainz scrobbling, SponsorBlock for music videos, and song recognition
   (experimental).
 - **Look:** macOS Music style with liquid glass, light and dark, themes and 20 languages.
+
+The macOS and Linux versions have the same interface. They are built and tested on GitHub's
+machines but have not yet been tried by hand, and voice search is Windows only.
 
 ## Memory and CPU, compared with the website
 
@@ -71,6 +74,10 @@ This is one run on one PC, so expect different numbers on yours.
 
 ## Installation
 
+Download from [Releases](https://github.com/gadgetcue/Rustle/releases).
+
+### Windows
+
 **Requirements:** Windows 10 or 11, 64-bit. No administrator rights and no other runtime
 are needed.
 
@@ -80,8 +87,8 @@ are needed.
    **More info**, then **Run anyway**.
 3. In the installer window, tick **Add a desktop shortcut** if you want one, then choose
    **Install**.
-4. Open Rustle from the Start menu. Sign in from the sidebar if you want your library; the
-   sign-in happens in your own browser.
+4. Open Rustle from the Start menu. Sign in from the sidebar if you want your library; a small
+   sign-in window opens.
 
 Rustle is installed for your user only, in `%LOCALAPPDATA%\Programs\Rustle`.
 
@@ -94,7 +101,44 @@ Rustle is installed for your user only, in `%LOCALAPPDATA%\Programs\Rustle`.
 **Updating:** quit Rustle and run the newer installer over the old copy. Your settings,
 downloads and sign-in are kept. Rustle does not update itself.
 
+### macOS
+
+**Requirements:** macOS 11 or newer.
+
+1. Download `Rustle-0.1.0-macos-aarch64.dmg` for Apple silicon, or
+   `Rustle-0.1.0-macos-x86_64.dmg` for an Intel Mac.
+2. Open it and drag **rustle** to **Applications**.
+3. The app is not signed with an Apple developer certificate, so macOS blocks the first launch.
+   Open **System Settings > Privacy & Security** and choose **Open Anyway**, or run:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/rustle.app
+```
+
+### Linux
+
+**Requirements:** x86_64 with glibc 2.35 or newer (Ubuntu 22.04 or later, and recent Fedora or
+Arch).
+
+On Debian or Ubuntu, download the `.deb` and run:
+
+```sh
+sudo apt install ./rustle_0.1.0_amd64.deb
+```
+
+On other distributions, download the `.tar.gz` and run:
+
+```sh
+tar -xzf rustle-0.1.0-linux-x86_64.tar.gz
+cd rustle-0.1.0-linux-x86_64
+./install.sh
+```
+
+**Signing in on macOS and Linux:** there is no sign-in window. Sign in with your own browser,
+then give Rustle that session's cookie as the sign-in screen describes.
 ## Uninstallation
+
+### Windows
 
 **From Windows settings**
 
@@ -123,6 +167,25 @@ downloads and sign-in stay on your PC.
 Remove-Item -Recurse -Force "$env:APPDATA\rustle"
 ```
 
+### macOS
+
+Quit Rustle and drag **rustle** from Applications to the Trash. To remove your data too (this
+also deletes downloaded songs and cannot be undone):
+
+```sh
+rm -rf ~/Library/Application\ Support/rustle
+```
+
+Saved sign-ins are in Keychain Access, under `rustle`.
+
+### Linux
+
+```sh
+sudo apt remove rustle                      # installed from the .deb
+~/.local/lib/rustle/install.sh --uninstall  # installed with install.sh
+```
+
+Your settings and downloads stay in `~/.local/share/rustle` until you delete that folder.
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md). Latest, in 0.1.0:
@@ -139,7 +202,9 @@ its `manifest.json` address, then **Test** and **Save**. Rustle supports HTTP ad
 searchable catalog and direct audio files. Rustle ships no add-ons and no sources; add only
 services whose music you have the right to use.
 
-## Build from source (Windows)
+## Build from source
+
+### Windows
 
 Needs Rust (MSVC toolchain), the Visual Studio C++ build tools and Inno Setup 6.
 
@@ -150,8 +215,10 @@ powershell -ExecutionPolicy Bypass -File installer\build.ps1
 The installer is written to `dist\`. For a quick local build use
 `cargo build --profile quick`.
 
-The platform code for macOS and Linux is kept, but Rustle has only been built and tested on
-Windows.
+### macOS and Linux
+
+`cargo build --release`, then `macos/bundle.sh` or `linux/deb.sh`. The libraries Linux needs
+are listed in `.github/workflows/build.yml`.
 
 ## Credits
 
